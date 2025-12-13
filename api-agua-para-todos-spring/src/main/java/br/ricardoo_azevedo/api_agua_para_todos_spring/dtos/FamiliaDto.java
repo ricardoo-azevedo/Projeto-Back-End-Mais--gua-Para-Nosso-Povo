@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,6 +22,7 @@ public class FamiliaDto {
     private UUID id;
 
     @NotBlank(message = "NIS não pode ser nulo")
+    @Size(min = 14, max = 14, message = "O codigo nis deve possuir 14 digitos")
     private String nis;
 
     @NotBlank(message = "Endereço não pode ser nulo")

@@ -4,8 +4,6 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 
-import org.springframework.stereotype.Component;
-
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -15,6 +13,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,7 +21,6 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Component
 @Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -50,7 +48,7 @@ public class Familia {
     @Column(nullable = false)
     private boolean possui_captacao_calhas;
 
-    @OneToMany(mappedBy = "familia", cascade = CascadeType.ALL, orphanRemoval = true, fetch =  FetchType.EAGER)
+    @OneToMany(mappedBy = "familia", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private Set<Membro> membros = new HashSet<>();
 
     public Familia(String nis, String endereco, double latitude, double longitude, boolean possui_captacao_calhas) {

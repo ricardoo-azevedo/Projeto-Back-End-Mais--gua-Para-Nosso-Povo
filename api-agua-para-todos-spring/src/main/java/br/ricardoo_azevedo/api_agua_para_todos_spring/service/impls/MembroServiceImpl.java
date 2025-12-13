@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import br.ricardoo_azevedo.api_agua_para_todos_spring.dtos.MembroDto;
+import br.ricardoo_azevedo.api_agua_para_todos_spring.exceptionHandler.exceptions.MembroNaoEncontradoException;
 import br.ricardoo_azevedo.api_agua_para_todos_spring.models.Familia;
 import br.ricardoo_azevedo.api_agua_para_todos_spring.models.Membro;
 import br.ricardoo_azevedo.api_agua_para_todos_spring.repositorys.FamiliaRepository;
@@ -36,7 +37,7 @@ public class MembroServiceImpl implements MembroServiceInterface {
 
     private Membro toEntity(MembroDto dto) {
         Familia familia = familiaRepository.findById(dto.getId_familia())
-                .orElseThrow(() -> new RuntimeException("Família não encontrada"));
+        .orElseThrow(() -> new RuntimeException("Família não encontrada"));
 
         return new Membro(
             dto.getCpf(),
@@ -59,7 +60,7 @@ public class MembroServiceImpl implements MembroServiceInterface {
     @Override
     public MembroDto editarPorId(MembroDto dto, UUID id) {
         Membro membro = membroRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Membro não encontrado"));
+                .orElseThrow(() -> new MembroNaoEncontradoException("Membro nao encontrado!!!!!"));
 
         Familia familia = familiaRepository.findById(dto.getId_familia())
                 .orElseThrow(() -> new RuntimeException("Família não encontrada"));
@@ -108,7 +109,7 @@ public class MembroServiceImpl implements MembroServiceInterface {
 
         if (familia != null) {
         familia.getMembros().remove(membro);
-        familiaRepository.save(familia); // aciona o orphanRemoval
+        familiaRepository.save(familia); 
         }
         membroRepository.delete(membro);
     }

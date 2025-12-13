@@ -17,7 +17,7 @@ import lombok.ToString;
 
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString @Getter @Setter
+@Getter @Setter @ToString
 public class DistribuicaoDto {
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
